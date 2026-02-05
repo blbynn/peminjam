@@ -1,0 +1,24 @@
+<?php
+
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(
+        web: __DIR__.'/../routes/web.php',
+        commands: __DIR__.'/../routes/console.php',
+        health: '/up',
+    )
+    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias([
+            'checkLogin' => \App\Http\Middleware\CheckLogin::class,
+            'isAdmin' => \App\Http\Middleware\isAdmin::class,
+            'isPeminjam' => \App\Http\Middleware\isPeminjam::class,
+            'isPetugas' => \App\Http\Middleware\isPetugas::class,
+        ]);
+    })
+
+    ->withExceptions(function (Exceptions $exceptions): void {
+        //
+    })->create();
